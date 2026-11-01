@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>RailFlow - Train Route Explorer</title>
+        <link rel="stylesheet" href="./style.css">
+    </head>
+    <body>
+        <header class="navbar">
+           <a href="/" class="logo">RailFlow<span>.</span></a>
+           <span class="nvlabel">Train Route Explorer</span>
+        </header>
+        <main class="container">
+            <section class="intro">
+                <p class="hded">Welcome to Railflow</p>
+                <h1>Explore Your train's <span>Journey</span></h1>
+                <p class="desc">Search train and explore its route, stations, and journey details.</p>
+            </section>
+            <section class="searchpanel">
+                <label for="trainnumber">Train Number:</label>
+                <div class="searchrow">
+                    <input type="text" id="trainnumber" placeholder="e.g. 12987" autocomplete="off">
+                    <button id="searchbtn" type="button">Search Train</button>
+                </div>
+                <p id="status" class="status">Enter a train number to search.</p>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2026 RailFlow. An Independent train route explorer.</p>
+        </footer>
+    </body>
+</html>
