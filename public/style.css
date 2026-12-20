@@ -1,0 +1,146 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    min-height: 100vh;
+    background: #0c1018;
+    color: #f1f3f7;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+.navbar{
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.logo{
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.logo span{
+    color: #55c6a9;
+}
+.nvlabel{
+    color: #8993a4;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+.container{
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 100px 25px;
+    flex: 1;
+}
+.intro{
+    margin-bottom: 45px;
+}
+.hded {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+.intro h1{
+    font-size: clamp(36px, 5vw, 48px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    max-width: 650px;
+}
+.intro h1 span{
+    color: #008866;
+}
+.desc{
+    color: #929bab;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+.searchpanel{
+    padding: 28px;
+    background: #151b26;
+    border-radius: 12px;
+}
+.searchpanel label{
+    display: block;
+    color: #c4cad4;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.searchrow {
+    display: flex;
+    gap: 12px;
+}
+.searchrow input{
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    background: #0c1018;
+    border: 1px solid #343d4d;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+.searchrow input:focus{
+    border-color: #55c6a9;
+}
+.searchrow button{
+    padding: 15px 25px;
+    background: #55c6a9;
+    border: none;
+    border-radius: 7px;
+    color: #ffffff;
+    font-size: 15px;
+    cursor: pointer;
+}
+.searchrow button:hover{
+    background: #3da88f;
+}
+.status{
+    margin-top: 20px;
+    font-size: 14px;
+    color: #929bab;
+}
+footer{
+    padding: 25px 8%;
+    border-top: 1px solid #252b36;
+    text-align: center;
+    font-size: 14px;
+    color: #929bab;
+}
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .nvlabel {
+        font-size: 10px;
+    }
+
+    .container {
+        padding: 75px 20px;
+    }
+
+    .searchpanel {
+        padding: 20px;
+    }
+
+    .searchrow {
+        flex-direction: column;
+    }
+
+    .searchrow button {
+        padding: 15px;
+    }
+}
