@@ -137,3 +137,29 @@ footer{
         padding: 15px;
     }
 }
+.routepanel {
+    margin-top: 25px;
+    padding: 28px;
+    background: #4b624b;
+    border-radius: 12px;
+}
+.routepanel h2 {
+    margin-bottom: 12px;
+}
+#routeinfo {
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+#stationlist {
+    padding-left: 25px;
+    max-height: 350px;
+    overflow-y: auto;
+}
+#stationlist li {
+    padding: 12px 8px;
+    border-bottom: 1px solid #718571;
+}
+.searchrow button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
