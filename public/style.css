@@ -193,3 +193,8 @@ footer{
     font-size: 25px;
     text-align: center;
 }
+#routedistance {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}

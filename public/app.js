@@ -4,6 +4,7 @@ const status = document.getElementById("status");
 const routepanel = document.getElementById("routepanel");
 const routetitle = document.getElementById("routetitle");
 const routeinfo = document.getElementById("routeinfo");
+const routedistance = document.getElementById("routedist");
 const stationlist = document.getElementById("stationlist");
 let map;
 let routelayer;
@@ -13,6 +14,25 @@ let trainmarker;
 let trainpath = [];
 let progress = 0;
 let animation;
+function calcdist(data){
+    const coordinates = data.geojson?.geometry?.coordinates;
+    if (!coordinates || coordinates.length < 2) {
+        return null;
+    }
+    let distance = 0;
+    for (let i = 1; i < coordinates.length; i++) {
+        const previous = L.latLng(
+            coordinates[i - 1][1],
+            coordinates[i - 1][0]
+        );
+        const current = L.latLng(
+            coordinates[i][1],
+            coordinates[i][0]
+        )
+        distance += previous.distanceTo(current);
+    }
+    return distance / 1000;
+}
 function drawroute(data){
     if(!map){
         map = L.map("map").setView([20.5937, 78.9629], 5);
@@ -144,6 +164,8 @@ routepanel.hidden = true;
         })
         routepanel.hidden = false;
          drawroute(result.data);
+         const distance = calcdist(result.data);
+         routedistance.textContent = distance === null ? "Route distance unvailabe sob" : `Route distance: ${distance.toFixed(1)} km`;
 setuptrain(result.data);
         status.textContent = `${stations.length} route stations found`;
     } catch (error) {
