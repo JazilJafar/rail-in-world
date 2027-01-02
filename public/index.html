@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>RailFlow - Train Route Explorer</title>
         <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     </head>
     <body>
         <header class="navbar">
@@ -28,7 +29,8 @@
             <section class="routepanel" id="routepanel" hidden>
                 <h2 id="routetitle"></h2>
                 <p id="routeinfo"></p>
-                <ol id="stationlist"></ol>
+<div id="map"></div>
+<ol id="stationlist"></ol>
             </section>
         </main>
         <footer>
@@ -36,6 +38,7 @@
             <p>Made with love :)</p>
             <p >For <a href="hackclub.com"style="color: white;">Hacklcub</a></p>
         </footer>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
         <script src="./app.js"></script>
     </body>
 </html>
