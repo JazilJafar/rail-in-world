@@ -170,3 +170,26 @@ footer{
     margin-bottom: 25px;
     background: #dce5dc;
 }
+.traincontrols {
+    margin-bottom: 12px;
+}
+.traincontrols button {
+    padding: 12px 18px;
+    background: #6b9d76;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.traincontrols button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.simnote {
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+.trainicon {
+    font-size: 25px;
+    text-align: center;
+}

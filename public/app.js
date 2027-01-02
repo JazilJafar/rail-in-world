@@ -8,10 +8,15 @@ const stationlist = document.getElementById("stationlist");
 let map;
 let routelayer;
 let stationlayer;
+const playbtn = document.getElementById("playbtn");
+let trainmarker;
+let trainpath = [];
+let progress = 0;
+let animation;
 function drawroute(data){
     if(!map){
         map = L.map("map").setView([20.5937, 78.9629], 5);
-        L.tileLayer("https://tiles.openstreetmap.org/{z}/{x}/{y}.png", {
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
             maxZoom: 19
         }).addTo(map);
@@ -48,6 +53,67 @@ function drawroute(data){
         })
     }
 }
+function stoptrain() {
+    clearInterval(animation);
+    animation = null;
+playbtn.textContent = "Play Journey";
+}
+function setuptrain(data){
+    stoptrain();
+    if (trainmarker) {
+        map.removeLayer(trainmarker);
+        trainmarker = null;
+    }
+    progress = 0;
+    playbtn.disabled = true;
+    if (data.geojson?.geometry?.type !== "LineString") {
+        return;
+    }
+    trainpath = data.geojson.geometry.coordinates.map(
+        ([lng, lat]) => [lat, lng]
+    )
+    if (trainpath.length < 2) {
+    return;
+}
+    const icon = L.divIcon({
+        className: "trainicon",
+        html: "🚆",
+        iconSize: [30, 30],
+        iconAnchor: [15, 15]
+    });
+    trainmarker = L.marker(trainpath[0], { icon }).addTo(map);
+    playbtn.disabled = false;
+}
+function playtrain(){
+    if(!trainmarker) return;
+    if(animation){
+        stoptrain();
+        return
+    }
+    if(progress >= 1){
+        progress = 0;
+    }
+    playbtn.textContent = "Puase";
+    animation = setInterval(() => {
+        progress = Math.min(1, progress + 0.001);
+        const position = progress * (trainpath.length - 1);
+        const index = Math.min(
+            Math.floor(position),
+            trainpath.length - 2
+        );
+        const fraction = position - index;
+        const current = trainpath[index];
+        const next = trainpath[index + 1];
+        const lat = current[0] + (next[0] - current[0]) * fraction;
+        const lng = current[1] + (next[1] - current[1]) * fraction;
+        trainmarker.setLatLng([lat, lng]);
+        if(progress >= 1){
+            stoptrain();
+            playbtn.textContent = "replay";
+        }
+    }, 30);
+}
+playbtn.addEventListener("click", playtrain);
 async function searchtrain(){
     const trainnumber = trainnum.value.trim();
     if(!/^\d{5}$/.test(trainnumber)){
@@ -56,7 +122,8 @@ async function searchtrain(){
     }
     status.textContent = "fetching train route...";
     searchbtn.disabled = true;
-    routepanel.hidden = true;
+stoptrain();
+routepanel.hidden = true;
     try {
         const response = await fetch(`/api/train/${trainnumber}`);
         const result = await response.json();
@@ -76,7 +143,8 @@ async function searchtrain(){
             stationlist.appendChild(li);
         })
         routepanel.hidden = false;
-        drawroute(result.data);
+         drawroute(result.data);
+setuptrain(result.data);
         status.textContent = `${stations.length} route stations found`;
     } catch (error) {
         status.textContent = error.message;
